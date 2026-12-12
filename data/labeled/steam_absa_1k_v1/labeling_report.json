@@ -1,0 +1,165 @@
+{
+  "generated_at": "2026-12-12T18:03:59.818467+00:00",
+  "teacher_model": "Gemini 4 Neon",
+  "annotation_source": "llm_silver",
+  "human_verified": false,
+  "guideline_version": "1.2",
+  "totals": {
+    "labeled_reviews": 1000,
+    "train_reviews": 850,
+    "dev_reviews": 150,
+    "opinions": 3377,
+    "unique_review_aspect_pairs": 1859,
+    "segments": 10244,
+    "labeled_segments_with_aspect": 3781,
+    "needs_adjudication": 81
+  },
+  "statuses": {
+    "a": 771,
+    "nsa": 157,
+    "wl": 12,
+    "oos": 22,
+    "na": 38
+  },
+  "review_aspect_aggregates": {
+    "positive": 709,
+    "negative": 870,
+    "mixed": 248,
+    "neutral": 32
+  },
+  "aspect_sentiment_counts": {
+    "gameplay": {
+      "positive": 610,
+      "negative": 688,
+      "neutral": 53
+    },
+    "story": {
+      "positive": 321,
+      "negative": 147,
+      "neutral": 11
+    },
+    "graphics": {
+      "positive": 209,
+      "negative": 61,
+      "neutral": 6
+    },
+    "audio": {
+      "positive": 115,
+      "negative": 27,
+      "neutral": 5
+    },
+    "performance_bugs": {
+      "positive": 73,
+      "negative": 394,
+      "neutral": 15
+    },
+    "ui_ux": {
+      "positive": 19,
+      "negative": 122,
+      "neutral": 1
+    },
+    "online_multiplayer": {
+      "positive": 8,
+      "negative": 62,
+      "neutral": 0
+    },
+    "value_monetization": {
+      "positive": 74,
+      "negative": 210,
+      "neutral": 13
+    },
+    "external_services": {
+      "positive": 4,
+      "negative": 129,
+      "neutral": 0
+    }
+  },
+  "aspect_totals": {
+    "gameplay": 1351,
+    "story": 479,
+    "graphics": 276,
+    "audio": 147,
+    "performance_bugs": 482,
+    "ui_ux": 142,
+    "online_multiplayer": 70,
+    "value_monetization": 297,
+    "external_services": 133
+  },
+  "by_game": {
+    "1086940": {
+      "reviews": 146,
+      "opinions": 612,
+      "statuses": {
+        "wl": 1,
+        "a": 112,
+        "nsa": 29,
+        "na": 4
+      }
+    },
+    "1091500": {
+      "reviews": 140,
+      "opinions": 546,
+      "statuses": {
+        "nsa": 22,
+        "a": 106,
+        "wl": 3,
+        "oos": 3,
+        "na": 6
+      }
+    },
+    "1174180": {
+      "reviews": 145,
+      "opinions": 439,
+      "statuses": {
+        "a": 113,
+        "nsa": 20,
+        "na": 5,
+        "oos": 5,
+        "wl": 2
+      }
+    },
+    "1222680": {
+      "reviews": 144,
+      "opinions": 529,
+      "statuses": {
+        "a": 120,
+        "wl": 3,
+        "nsa": 17,
+        "oos": 2,
+        "na": 2
+      }
+    },
+    "2357570": {
+      "reviews": 142,
+      "opinions": 327,
+      "statuses": {
+        "a": 89,
+        "na": 15,
+        "nsa": 34,
+        "oos": 2,
+        "wl": 2
+      }
+    },
+    "553850": {
+      "reviews": 142,
+      "opinions": 480,
+      "statuses": {
+        "a": 113,
+        "oos": 8,
+        "nsa": 17,
+        "na": 4
+      }
+    },
+    "949230": {
+      "reviews": 141,
+      "opinions": 444,
+      "statuses": {
+        "a": 118,
+        "nsa": 18,
+        "oos": 2,
+        "na": 2,
+        "wl": 1
+      }
+    }
+  }
+}

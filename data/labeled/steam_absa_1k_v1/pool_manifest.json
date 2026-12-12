@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-12T16:20:05.048863+00:00",
+  "seed": 42,
+  "batch_size": 20,
+  "batch_count": 50,
+  "total_reviews": 1000,
+  "total_segments": 10244,
+  "splits": {
+    "train": 850,
+    "dev": 150
+  },
+  "sampling_buckets": {
+    "train_core": 550,
+    "train_rare_audio": 60,
+    "dev_natural": 150,
+    "train_rare_ui_ux": 90,
+    "train_rare_online_multiplayer": 70,
+    "train_rare_external_services": 80
+  },
+  "by_game": {
+    "1222680:Need for Speed Heat": 144,
+    "553850:Helldivers 2": 142,
+    "1174180:Red Dead Redemption 2": 145,
+    "1091500:Cyberpunk 2077": 140,
+    "1086940:Baldur's Gate 3": 146,
+    "2357570:Overwatch 2": 142,
+    "949230:Cities: Skylines II": 141
+  },
+  "short_reviews_le_5_words": 95,
+  "checkbox_templates": 13,
+  "voted_up_count": 527,
+  "rare_aspect_lexical_hits": {
+    "ui_ux": 130,
+    "external_services": 129,
+    "online_multiplayer": 177,
+    "audio": 149
+  },
+  "leakage_checks": {
+    "test_overlap": 0,
+    "unseen_test_overlap": 0
+  }
+}

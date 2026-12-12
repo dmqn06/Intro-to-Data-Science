@@ -1,9 +1,10 @@
-# Course materials, reports, milestones, notebooks, and experiments (kept local, not pushed)
+# Course materials, reports, milestones, notebooks, experiments, and personal labeling scripts (kept local)
 docs/
 reports/
 milestones/
 notebooks/
 experiments/
+src/labeling/
 
 # Python environments and caches
 .venv/
