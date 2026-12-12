@@ -1,0 +1,351 @@
+{
+  "run_name": "steam_absa_8games_v1",
+  "generated_at": "2026-12-12T13:52:14.793056+00:00",
+  "api": {
+    "endpoint": "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/",
+    "languages": [
+      "english"
+    ],
+    "review_type": 0,
+    "purchase_type": 1,
+    "filter_offtopic_activity": true,
+    "num_per_page": 100,
+    "sleep_seconds": 1.0,
+    "timeout_connect_seconds": 10,
+    "timeout_read_seconds": 60,
+    "max_retries": 4,
+    "backoff_factor": 2
+  },
+  "sampling": {
+    "streams": [
+      {
+        "name": "recent",
+        "filter": 1,
+        "target_new_reviews": 1000,
+        "max_pages": 30,
+        "notes": "Chronological newest reviews for unbiased community sentiment distribution."
+      },
+      {
+        "name": "helpful_365d",
+        "filter": 0,
+        "day_range": 365,
+        "target_new_reviews": 1000,
+        "max_pages": 40,
+        "notes": "Helpful reviews across the last 365 days for multi-aspect richness and temporal diversity."
+      }
+    ]
+  },
+  "totals": {
+    "games": 8,
+    "unique_reviews": 16000,
+    "nonempty_reviews": 15969,
+    "empty_reviews": 31,
+    "short_1_to_5_words": 3187
+  },
+  "games": [
+    {
+      "appid": "1174180",
+      "name": "Red Dead Redemption 2",
+      "genre": "Open-world Action-Adventure",
+      "role": "pilot_carryover",
+      "unique_reviews": 2000,
+      "nonempty_reviews": 1997,
+      "empty_reviews": 3,
+      "short_1_to_5_words": 525,
+      "median_words": 22.0,
+      "p90_words": 179.0,
+      "voted_up_all": 1831,
+      "voted_up_pct_all": 91.55,
+      "voted_up_pct_recent_only": 93.2,
+      "stream_counts": {
+        "recent": 1000,
+        "helpful_365d": 1017,
+        "overlap": 17
+      },
+      "created_min_utc": "2025-12-13T11:03:17+00:00",
+      "created_max_utc": "2026-12-12T13:41:17+00:00",
+      "streams": {
+        "recent": {
+          "pages_fetched": 10,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 0,
+          "stop_reason": "limit_reached",
+          "completed": true
+        },
+        "helpful_365d": {
+          "pages_fetched": 11,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 17,
+          "stop_reason": "limit_reached",
+          "completed": true
+        }
+      }
+    },
+    {
+      "appid": "1222680",
+      "name": "Need for Speed Heat",
+      "genre": "Racing",
+      "role": "pilot_carryover",
+      "unique_reviews": 2000,
+      "nonempty_reviews": 1997,
+      "empty_reviews": 3,
+      "short_1_to_5_words": 478,
+      "median_words": 22.0,
+      "p90_words": 124.0,
+      "voted_up_all": 1607,
+      "voted_up_pct_all": 80.35,
+      "voted_up_pct_recent_only": 85.3,
+      "stream_counts": {
+        "recent": 1000,
+        "helpful_365d": 1261,
+        "overlap": 261
+      },
+      "created_min_utc": "2025-12-12T15:34:05+00:00",
+      "created_max_utc": "2026-12-12T12:54:32+00:00",
+      "streams": {
+        "recent": {
+          "pages_fetched": 10,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 0,
+          "stop_reason": "limit_reached",
+          "completed": true
+        },
+        "helpful_365d": {
+          "pages_fetched": 13,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 261,
+          "stop_reason": "limit_reached",
+          "completed": true
+        }
+      }
+    },
+    {
+      "appid": "1086940",
+      "name": "Baldur's Gate 3",
+      "genre": "CRPG",
+      "role": "main",
+      "unique_reviews": 2000,
+      "nonempty_reviews": 1994,
+      "empty_reviews": 6,
+      "short_1_to_5_words": 383,
+      "median_words": 27.0,
+      "p90_words": 187.4000000000001,
+      "voted_up_all": 1904,
+      "voted_up_pct_all": 95.2,
+      "voted_up_pct_recent_only": 95.7,
+      "stream_counts": {
+        "recent": 1000,
+        "helpful_365d": 1015,
+        "overlap": 15
+      },
+      "created_min_utc": "2025-12-12T12:50:59+00:00",
+      "created_max_utc": "2026-12-12T13:24:05+00:00",
+      "streams": {
+        "recent": {
+          "pages_fetched": 10,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 0,
+          "stop_reason": "limit_reached",
+          "completed": true
+        },
+        "helpful_365d": {
+          "pages_fetched": 11,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 15,
+          "stop_reason": "limit_reached",
+          "completed": true
+        }
+      }
+    },
+    {
+      "appid": "1091500",
+      "name": "Cyberpunk 2077",
+      "genre": "Action RPG",
+      "role": "main",
+      "unique_reviews": 2000,
+      "nonempty_reviews": 1996,
+      "empty_reviews": 4,
+      "short_1_to_5_words": 408,
+      "median_words": 27.0,
+      "p90_words": 231.0,
+      "voted_up_all": 1917,
+      "voted_up_pct_all": 95.85,
+      "voted_up_pct_recent_only": 95.1,
+      "stream_counts": {
+        "recent": 1000,
+        "helpful_365d": 1011,
+        "overlap": 11
+      },
+      "created_min_utc": "2025-12-12T00:53:50+00:00",
+      "created_max_utc": "2026-12-12T13:35:49+00:00",
+      "streams": {
+        "recent": {
+          "pages_fetched": 10,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 0,
+          "stop_reason": "limit_reached",
+          "completed": true
+        },
+        "helpful_365d": {
+          "pages_fetched": 11,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 11,
+          "stop_reason": "limit_reached",
+          "completed": true
+        }
+      }
+    },
+    {
+      "appid": "553850",
+      "name": "Helldivers 2",
+      "genre": "Co-op Shooter",
+      "role": "main",
+      "unique_reviews": 2000,
+      "nonempty_reviews": 1997,
+      "empty_reviews": 3,
+      "short_1_to_5_words": 279,
+      "median_words": 52.0,
+      "p90_words": 370.4000000000001,
+      "voted_up_all": 568,
+      "voted_up_pct_all": 28.4,
+      "voted_up_pct_recent_only": 50.0,
+      "stream_counts": {
+        "recent": 1000,
+        "helpful_365d": 1018,
+        "overlap": 18
+      },
+      "created_min_utc": "2025-12-12T04:46:46+00:00",
+      "created_max_utc": "2026-12-12T13:30:34+00:00",
+      "streams": {
+        "recent": {
+          "pages_fetched": 10,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 0,
+          "stop_reason": "limit_reached",
+          "completed": true
+        },
+        "helpful_365d": {
+          "pages_fetched": 11,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 18,
+          "stop_reason": "limit_reached",
+          "completed": true
+        }
+      }
+    },
+    {
+      "appid": "949230",
+      "name": "Cities: Skylines II",
+      "genre": "Simulation / City-builder",
+      "role": "main",
+      "unique_reviews": 2000,
+      "nonempty_reviews": 1998,
+      "empty_reviews": 2,
+      "short_1_to_5_words": 268,
+      "median_words": 36.0,
+      "p90_words": 163.0,
+      "voted_up_all": 1163,
+      "voted_up_pct_all": 58.15,
+      "voted_up_pct_recent_only": 65.8,
+      "stream_counts": {
+        "recent": 1000,
+        "helpful_365d": 1333,
+        "overlap": 333
+      },
+      "created_min_utc": "2025-12-12T14:38:18+00:00",
+      "created_max_utc": "2026-12-12T13:30:05+00:00",
+      "streams": {
+        "recent": {
+          "pages_fetched": 10,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 0,
+          "stop_reason": "limit_reached",
+          "completed": true
+        },
+        "helpful_365d": {
+          "pages_fetched": 14,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 333,
+          "stop_reason": "limit_reached",
+          "completed": true
+        }
+      }
+    },
+    {
+      "appid": "2357570",
+      "name": "Overwatch 2",
+      "genre": "Competitive FPS (F2P)",
+      "role": "main",
+      "unique_reviews": 2000,
+      "nonempty_reviews": 1997,
+      "empty_reviews": 3,
+      "short_1_to_5_words": 463,
+      "median_words": 24.0,
+      "p90_words": 141.4000000000001,
+      "voted_up_all": 850,
+      "voted_up_pct_all": 42.5,
+      "voted_up_pct_recent_only": 53.3,
+      "stream_counts": {
+        "recent": 1000,
+        "helpful_365d": 1018,
+        "overlap": 18
+      },
+      "created_min_utc": "2025-12-12T01:02:59+00:00",
+      "created_max_utc": "2026-12-12T13:22:59+00:00",
+      "streams": {
+        "recent": {
+          "pages_fetched": 10,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 0,
+          "stop_reason": "limit_reached",
+          "completed": true
+        },
+        "helpful_365d": {
+          "pages_fetched": 11,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 18,
+          "stop_reason": "limit_reached",
+          "completed": true
+        }
+      }
+    },
+    {
+      "appid": "1145360",
+      "name": "Hades",
+      "genre": "Indie Roguelike",
+      "role": "unseen_test",
+      "unique_reviews": 2000,
+      "nonempty_reviews": 1993,
+      "empty_reviews": 7,
+      "short_1_to_5_words": 383,
+      "median_words": 24.0,
+      "p90_words": 130.0,
+      "voted_up_all": 1921,
+      "voted_up_pct_all": 96.05,
+      "voted_up_pct_recent_only": 96.6,
+      "stream_counts": {
+        "recent": 1000,
+        "helpful_365d": 1348,
+        "overlap": 348
+      },
+      "created_min_utc": "2025-12-12T23:22:51+00:00",
+      "created_max_utc": "2026-12-12T13:10:11+00:00",
+      "streams": {
+        "recent": {
+          "pages_fetched": 11,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 0,
+          "stop_reason": "limit_reached",
+          "completed": true
+        },
+        "helpful_365d": {
+          "pages_fetched": 14,
+          "new_unique_reviews": 1000,
+          "overlap_with_prior_streams": 348,
+          "stop_reason": "limit_reached",
+          "completed": true
+        }
+      }
+    }
+  ]
+}

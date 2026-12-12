@@ -1,0 +1,28 @@
+# Course materials, reports, milestones, notebooks, and experiments (kept local, not pushed)
+docs/
+reports/
+milestones/
+notebooks/
+experiments/
+
+# Python environments and caches
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Generated outputs (kept local, not pushed)
+outputs/
+
+# Packaged archives and spreadsheets
+*.zip
+*.xlsx
+*.inspect.ndjson
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

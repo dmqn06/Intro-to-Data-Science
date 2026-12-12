@@ -1,0 +1,33 @@
+{
+  "app_id": "949230",
+  "stream": "recent",
+  "pages_fetched": 10,
+  "stream_unique_reviews": 1000,
+  "new_unique_reviews": 1000,
+  "overlap_with_prior_streams": 0,
+  "target_new_reviews": 1000,
+  "next_cursor": "AoJw6vOs2KEDcfvOkQc=",
+  "seen_cursors": [
+    "*",
+    "AoJ49+2Ho6IDe461nwc=",
+    "AoJ4jN6v7aEDdNOjlAc=",
+    "AoJ4u7LylqIDc9SXngc=",
+    "AoJw+Pq+/6EDetqilgc=",
+    "AoJw/8nyiqIDeJvZmgc=",
+    "AoJw0vbO6aEDeILokwc=",
+    "AoJw5K+l8KEDdsnXlAc=",
+    "AoJw6vOs2KEDcfvOkQc=",
+    "AoJwxMOL86EDdLj+lAc="
+  ],
+  "completed": true,
+  "stop_reason": "limit_reached",
+  "updated_at": "2026-12-12T13:50:40.016410+00:00",
+  "query_summary": {
+    "num_reviews": 100,
+    "review_score": 5,
+    "review_score_desc": "Mixed",
+    "total_positive": 27158,
+    "total_negative": 20395,
+    "total_reviews": 47553
+  }
+}

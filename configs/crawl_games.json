@@ -1,0 +1,94 @@
+{
+  "run_name": "steam_absa_8games_v1",
+  "description": "8-game multi-stream English Steam review corpus (Method B: 2,000 unique raw reviews/game = 16,000 total) with recent + helpful_365d sampling.",
+  "api": {
+    "endpoint": "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/",
+    "languages": ["english"],
+    "review_type": 0,
+    "purchase_type": 1,
+    "filter_offtopic_activity": true,
+    "num_per_page": 100,
+    "sleep_seconds": 1.0,
+    "timeout_connect_seconds": 10,
+    "timeout_read_seconds": 60,
+    "max_retries": 4,
+    "backoff_factor": 2
+  },
+  "sampling": {
+    "streams": [
+      {
+        "name": "recent",
+        "filter": 1,
+        "target_new_reviews": 1000,
+        "max_pages": 30,
+        "notes": "Chronological newest reviews for unbiased community sentiment distribution."
+      },
+      {
+        "name": "helpful_365d",
+        "filter": 0,
+        "day_range": 365,
+        "target_new_reviews": 1000,
+        "max_pages": 40,
+        "notes": "Helpful reviews across the last 365 days for multi-aspect richness and temporal diversity."
+      }
+    ]
+  },
+  "games": [
+    {
+      "appid": 1174180,
+      "name": "Red Dead Redemption 2",
+      "genre": "Open-world Action-Adventure",
+      "role": "pilot_carryover",
+      "target_aspects": ["story", "graphics", "gameplay", "performance_bugs", "external_services"]
+    },
+    {
+      "appid": 1222680,
+      "name": "Need for Speed Heat",
+      "genre": "Racing",
+      "role": "pilot_carryover",
+      "target_aspects": ["gameplay", "graphics", "audio", "performance_bugs", "external_services"]
+    },
+    {
+      "appid": 1086940,
+      "name": "Baldur's Gate 3",
+      "genre": "CRPG",
+      "role": "main",
+      "target_aspects": ["story", "gameplay", "ui_ux", "audio", "performance_bugs"]
+    },
+    {
+      "appid": 1091500,
+      "name": "Cyberpunk 2077",
+      "genre": "Action RPG",
+      "role": "main",
+      "target_aspects": ["story", "graphics", "performance_bugs", "audio", "value_monetization"]
+    },
+    {
+      "appid": 553850,
+      "name": "Helldivers 2",
+      "genre": "Co-op Shooter",
+      "role": "main",
+      "target_aspects": ["online_multiplayer", "external_services", "gameplay", "performance_bugs"]
+    },
+    {
+      "appid": 949230,
+      "name": "Cities: Skylines II",
+      "genre": "Simulation / City-builder",
+      "role": "main",
+      "target_aspects": ["ui_ux", "performance_bugs", "value_monetization", "gameplay"]
+    },
+    {
+      "appid": 2357570,
+      "name": "Overwatch 2",
+      "genre": "Competitive FPS (F2P)",
+      "role": "main",
+      "target_aspects": ["online_multiplayer", "value_monetization", "external_services", "gameplay"]
+    },
+    {
+      "appid": 1145360,
+      "name": "Hades",
+      "genre": "Indie Roguelike",
+      "role": "unseen_test",
+      "target_aspects": ["audio", "graphics", "gameplay", "story", "value_monetization"]
+    }
+  ]
+}
