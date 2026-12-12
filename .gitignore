@@ -13,7 +13,9 @@ venv/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Generated outputs (kept local, not pushed)
+# Raw/processed crawl data and generated outputs (kept local, only data/clean/ is tracked)
+data/raw/
+data/processed/
 outputs/
 
 # Packaged archives and spreadsheets

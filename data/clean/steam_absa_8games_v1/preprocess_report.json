@@ -1,0 +1,275 @@
+{
+  "generated_at": "2026-12-12T15:06:52.718297+00:00",
+  "input_path": "data\\processed\\steam_absa_8games_v1\\reviews_all.jsonl",
+  "output_dir": "data\\clean\\steam_absa_8games_v1",
+  "seed": 42,
+  "totals": {
+    "raw_input_rows": 16000,
+    "duplicate_id_rows_removed": 0,
+    "unique_input_reviews": 16000,
+    "kept_clean_reviews": 15741,
+    "excluded_reviews": 259,
+    "kept_pct": 98.38,
+    "total_segments": 85323,
+    "duplicate_text_groups": 215,
+    "duplicate_text_rows": 1266
+  },
+  "excluded_by_reason": {
+    "no_alphanumeric": 81,
+    "non_english_script": 80,
+    "empty": 31,
+    "non_english_latin": 63,
+    "markup_only": 1,
+    "ascii_braille_art": 2,
+    "url_only": 1
+  },
+  "splits": {
+    "dev": 2068,
+    "train": 9616,
+    "test": 2096,
+    "unseen_test": 1961
+  },
+  "leakage_checks": {
+    "train_dev_dup_overlap": 0,
+    "train_test_dup_overlap": 0,
+    "dev_test_dup_overlap": 0,
+    "unseen_test_games": [
+      "1145360"
+    ]
+  },
+  "games": [
+    {
+      "game_id": "1086940",
+      "game_name": "Baldur's Gate 3",
+      "role": "main",
+      "input_reviews": 2000,
+      "kept_reviews": 1962,
+      "excluded_reviews": 38,
+      "excluded_by_reason": {
+        "non_english_script": 11,
+        "no_alphanumeric": 11,
+        "non_english_latin": 8,
+        "empty": 6,
+        "ascii_braille_art": 2
+      },
+      "kept_pct": 98.1,
+      "short_reviews_le_5_words": 368,
+      "bbcode_cleaned": 42,
+      "url_stripped": 6,
+      "checkbox_templates": 9,
+      "duplicate_text_rows": 156,
+      "median_clean_words": 27.0,
+      "p90_clean_words": 187.80000000000018,
+      "total_segments": 10909,
+      "median_segments": 2.0,
+      "splits": {
+        "train": 1362,
+        "test": 311,
+        "dev": 289
+      }
+    },
+    {
+      "game_id": "1091500",
+      "game_name": "Cyberpunk 2077",
+      "role": "main",
+      "input_reviews": 2000,
+      "kept_reviews": 1970,
+      "excluded_reviews": 30,
+      "excluded_by_reason": {
+        "non_english_script": 11,
+        "no_alphanumeric": 4,
+        "non_english_latin": 11,
+        "empty": 4
+      },
+      "kept_pct": 98.5,
+      "short_reviews_le_5_words": 403,
+      "bbcode_cleaned": 63,
+      "url_stripped": 12,
+      "checkbox_templates": 9,
+      "duplicate_text_rows": 194,
+      "median_clean_words": 27.0,
+      "p90_clean_words": 230.0,
+      "total_segments": 11888,
+      "median_segments": 2.0,
+      "splits": {
+        "train": 1405,
+        "dev": 288,
+        "test": 277
+      }
+    },
+    {
+      "game_id": "1145360",
+      "game_name": "Hades",
+      "role": "unseen_test",
+      "input_reviews": 2000,
+      "kept_reviews": 1961,
+      "excluded_reviews": 39,
+      "excluded_by_reason": {
+        "non_english_script": 12,
+        "no_alphanumeric": 14,
+        "empty": 7,
+        "non_english_latin": 6
+      },
+      "kept_pct": 98.05,
+      "short_reviews_le_5_words": 365,
+      "bbcode_cleaned": 40,
+      "url_stripped": 5,
+      "checkbox_templates": 9,
+      "duplicate_text_rows": 164,
+      "median_clean_words": 25.0,
+      "p90_clean_words": 131.0,
+      "total_segments": 8742,
+      "median_segments": 2.0,
+      "splits": {
+        "unseen_test": 1961
+      }
+    },
+    {
+      "game_id": "1174180",
+      "game_name": "Red Dead Redemption 2",
+      "role": "pilot_carryover",
+      "input_reviews": 2000,
+      "kept_reviews": 1957,
+      "excluded_reviews": 43,
+      "excluded_by_reason": {
+        "no_alphanumeric": 11,
+        "non_english_script": 17,
+        "empty": 3,
+        "non_english_latin": 12
+      },
+      "kept_pct": 97.85,
+      "short_reviews_le_5_words": 505,
+      "bbcode_cleaned": 44,
+      "url_stripped": 9,
+      "checkbox_templates": 27,
+      "duplicate_text_rows": 226,
+      "median_clean_words": 22.0,
+      "p90_clean_words": 177.4000000000001,
+      "total_segments": 11256,
+      "median_segments": 2.0,
+      "splits": {
+        "dev": 281,
+        "train": 1365,
+        "test": 311
+      }
+    },
+    {
+      "game_id": "1222680",
+      "game_name": "Need for Speed Heat",
+      "role": "pilot_carryover",
+      "input_reviews": 2000,
+      "kept_reviews": 1966,
+      "excluded_reviews": 34,
+      "excluded_by_reason": {
+        "no_alphanumeric": 15,
+        "markup_only": 1,
+        "empty": 3,
+        "non_english_script": 7,
+        "non_english_latin": 8
+      },
+      "kept_pct": 98.3,
+      "short_reviews_le_5_words": 457,
+      "bbcode_cleaned": 26,
+      "url_stripped": 5,
+      "checkbox_templates": 10,
+      "duplicate_text_rows": 203,
+      "median_clean_words": 23.0,
+      "p90_clean_words": 124.0,
+      "total_segments": 8129,
+      "median_segments": 2.0,
+      "splits": {
+        "train": 1346,
+        "dev": 317,
+        "test": 303
+      }
+    },
+    {
+      "game_id": "2357570",
+      "game_name": "Overwatch 2",
+      "role": "main",
+      "input_reviews": 2000,
+      "kept_reviews": 1971,
+      "excluded_reviews": 29,
+      "excluded_by_reason": {
+        "url_only": 1,
+        "non_english_script": 10,
+        "no_alphanumeric": 5,
+        "empty": 3,
+        "non_english_latin": 10
+      },
+      "kept_pct": 98.55,
+      "short_reviews_le_5_words": 451,
+      "bbcode_cleaned": 12,
+      "url_stripped": 7,
+      "checkbox_templates": 6,
+      "duplicate_text_rows": 137,
+      "median_clean_words": 24.0,
+      "p90_clean_words": 145.0,
+      "total_segments": 7872,
+      "median_segments": 2.0,
+      "splits": {
+        "train": 1369,
+        "dev": 303,
+        "test": 299
+      }
+    },
+    {
+      "game_id": "553850",
+      "game_name": "Helldivers 2",
+      "role": "main",
+      "input_reviews": 2000,
+      "kept_reviews": 1982,
+      "excluded_reviews": 18,
+      "excluded_by_reason": {
+        "non_english_latin": 4,
+        "empty": 3,
+        "no_alphanumeric": 7,
+        "non_english_script": 4
+      },
+      "kept_pct": 99.1,
+      "short_reviews_le_5_words": 271,
+      "bbcode_cleaned": 47,
+      "url_stripped": 6,
+      "checkbox_templates": 1,
+      "duplicate_text_rows": 92,
+      "median_clean_words": 52.0,
+      "p90_clean_words": 374.60000000000036,
+      "total_segments": 16206,
+      "median_segments": 3.0,
+      "splits": {
+        "train": 1384,
+        "test": 299,
+        "dev": 299
+      }
+    },
+    {
+      "game_id": "949230",
+      "game_name": "Cities: Skylines II",
+      "role": "main",
+      "input_reviews": 2000,
+      "kept_reviews": 1972,
+      "excluded_reviews": 28,
+      "excluded_by_reason": {
+        "non_english_script": 8,
+        "non_english_latin": 4,
+        "no_alphanumeric": 14,
+        "empty": 2
+      },
+      "kept_pct": 98.6,
+      "short_reviews_le_5_words": 250,
+      "bbcode_cleaned": 16,
+      "url_stripped": 4,
+      "checkbox_templates": 11,
+      "duplicate_text_rows": 94,
+      "median_clean_words": 36.0,
+      "p90_clean_words": 165.9000000000001,
+      "total_segments": 10321,
+      "median_segments": 3.0,
+      "splits": {
+        "dev": 291,
+        "test": 296,
+        "train": 1385
+      }
+    }
+  ]
+}
