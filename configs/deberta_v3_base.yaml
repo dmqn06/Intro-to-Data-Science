@@ -1,0 +1,33 @@
+model_name: microsoft/deberta-v3-base
+run_name: deberta_v3_base
+
+data:
+  train_path: data/labeled/steam_absa_1k_v1/splits/train.jsonl
+  val_path: data/labeled/steam_absa_1k_v1/splits/val.jsonl
+  test_path: data/labeled/steam_absa_1k_v1/formatted_6aspects_final/dev_150.jsonl
+
+output:
+  model_dir: outputs/models/deberta_v3_base
+  val_pred_path: outputs/preds/deberta_v3_base_val.jsonl
+  test_pred_path: outputs/preds/deberta_v3_base_test.jsonl
+  metrics_path: outputs/reports/deberta_v3_base_metrics.json
+
+training:
+  seed: 42
+  max_length: 512
+  batch_size: 4
+  eval_batch_size: 16
+  grad_accum_steps: 4    
+  learning_rate: 3.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  num_epochs: 15
+  fp16: false           
+  bf16: false     
+  use_pos_weight: true         
+  max_pos_weight: 2.0    
+  early_stopping_patience: 3      
+
+threshold:
+  tune_on_val: true         
+  default: 0.5
