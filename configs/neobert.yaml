@@ -1,0 +1,34 @@
+run_name: neobert
+
+data:
+  train_path: data/labeled/steam_absa_1k_v1/splits/train.jsonl
+  val_path: data/labeled/steam_absa_1k_v1/splits/val.jsonl
+  test_path: data/labeled/steam_absa_1k_v1/dev_150.jsonl
+
+model:
+  model_name: chandar-lab/NeoBERT
+  trust_remote_code: true
+  max_length: 1024
+
+training:
+  seed: 42
+  num_epochs: 15
+  batch_size: 2
+  eval_batch_size: 4
+  grad_accum_steps: 8
+  learning_rate: 3.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  lr_scheduler_type: cosine
+  early_stopping_patience: 3
+  max_grad_norm: 1.0
+  max_pos_weight: 2.0
+  fp16: false
+  bf16: true
+  gradient_checkpointing: false
+
+output:
+  model_dir: outputs/models/neobert
+  val_pred_path: outputs/preds/neobert_val.jsonl
+  test_pred_path: outputs/preds/neobert_test.jsonl
+  metrics_path: outputs/reports/neobert_metrics.json

@@ -238,16 +238,61 @@ def main() -> None:
     val_rows = load_jsonl(Path(d_cfg["val_path"]))
     test_rows = load_jsonl(Path(d_cfg["test_path"]))
 
-    model_name = cfg["model_name"]
+    
     max_length = int(t_cfg.get("max_length", 512))
+    m_cfg = cfg.get("model", {})
+    model_name = m_cfg.get("model_name") or cfg["model_name"]
+    max_length = int(m_cfg.get("max_length", t_cfg.get("max_length", 512)))
+    trust_remote_code = bool(m_cfg.get("trust_remote_code", cfg.get("trust_remote_code", False)))
 
-    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=trust_remote_code)
     model = AutoModelForSequenceClassification.from_pretrained(
         model_name,
+        trust_remote_code=trust_remote_code,
         num_labels=NUM_LABELS,
         problem_type="multi_label_classification",
-    ).float()
+    )
 
+    use_bf16 = bool(t_cfg.get("bf16", False))
+    use_fp16 = bool(t_cfg.get("fp16", False))
+    if not use_bf16 and not use_fp16:
+        model = model.float()
+
+    if hasattr(model, "model") and hasattr(model.model, "freqs_cis"):
+            import sys
+            mod = sys.modules[model.model.__class__.__module__]
+            if hasattr(mod, "precompute_freqs_cis"):
+                cfg_m = model.config
+                freqs = mod.precompute_freqs_cis(
+                    cfg_m.hidden_size // cfg_m.num_attention_heads,
+                    cfg_m.max_length,
+                )
+                model.model.register_buffer("freqs_cis", freqs, persistent=False)
+                print("Recomputed NeoBERT RoPE freqs_cis successfully.")
+    
+    if "max_length" in model.config.__dict__:
+            import json, os
+            _orig_save_pretrained = model.config.__class__.save_pretrained
+    
+            def _patched_save_pretrained(self, save_directory, *args, **kwargs):
+                saved_max_length = self.__dict__.pop("max_length", None)
+                try:
+                    result = _orig_save_pretrained(self, save_directory, *args, **kwargs)
+                finally:
+                    if saved_max_length is not None:
+                        self.max_length = saved_max_length
+                if saved_max_length is not None:
+                    cfg_path = os.path.join(save_directory, "config.json")
+                    if os.path.exists(cfg_path):
+                        with open(cfg_path, "r", encoding="utf-8") as f:
+                            cfg_data = json.load(f)
+                        cfg_data["max_length"] = saved_max_length
+                        with open(cfg_path, "w", encoding="utf-8") as f:
+                            json.dump(cfg_data, f, indent=2, sort_keys=True)
+                return result
+    
+            model.config.__class__.save_pretrained = _patched_save_pretrained
+            print("Patched NeoBERT config.save_pretrained successfully.")
     train_ds = SteamABSADataset(train_rows, tokenizer, max_length=max_length, include_labels=True)
     val_ds = SteamABSADataset(val_rows, tokenizer, max_length=max_length, include_labels=True)
     test_ds = SteamABSADataset(test_rows, tokenizer, max_length=max_length, include_labels=False)
@@ -287,9 +332,10 @@ def main() -> None:
         load_best_model_at_end=True,
         metric_for_best_model="micro_f1",
         greater_is_better=True,
-        save_total_limit=2,
         report_to="none",
         dataloader_num_workers=0,
+        save_only_model=True,
+        save_total_limit=1,
     )
 
     callbacks = []
