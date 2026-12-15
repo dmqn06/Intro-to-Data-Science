@@ -1,0 +1,16 @@
+run_name: qwen3_4b_fewshot
+
+data:
+  val_path: data/labeled/steam_absa_1k_v1/splits/val.jsonl
+  test_path: data/labeled/steam_absa_1k_v1/dev_150.jsonl
+
+model:
+  model_name: Qwen/Qwen3-4B
+  load_in_4bit: true
+  max_review_tokens: 1024
+  max_new_tokens: 256
+
+output:
+  val_pred_path: outputs/preds/qwen3_4b_fewshot_val.jsonl
+  test_pred_path: outputs/preds/qwen3_4b_fewshot_test.jsonl
+  metrics_path: outputs/reports/qwen3_4b_fewshot_metrics.json
