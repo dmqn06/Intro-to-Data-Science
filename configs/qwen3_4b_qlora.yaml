@@ -1,0 +1,42 @@
+run_name: qwen3_4b_qlora
+
+data:
+  train_path: data/labeled/steam_absa_1k_v1/splits/train.jsonl
+  val_path: data/labeled/steam_absa_1k_v1/splits/val.jsonl
+  test_path: data/labeled/steam_absa_1k_v1/formatted_6aspects_final/dev_150.jsonl
+
+model:
+  model_name: Qwen/Qwen3-4B
+  max_review_tokens: 1024
+  max_new_tokens: 256
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+train:
+  seed: 42
+  epochs: 5
+  batch_size: 1
+  grad_accum_steps: 16
+  eval_batch_size: 4
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  lr_scheduler_type: cosine
+  logging_steps: 10
+
+output:
+  model_dir: outputs/models/qwen3_4b_qlora
+  val_pred_path: outputs/preds/qwen3_4b_qlora_val.jsonl
+  test_pred_path: outputs/preds/qwen3_4b_qlora_test.jsonl
+  metrics_path: outputs/reports/qwen3_4b_qlora_metrics.json
