@@ -2,7 +2,7 @@ run_name: qwen3_4b_fewshot
 
 data:
   val_path: data/labeled/steam_absa_1k_v1/splits/val.jsonl
-  test_path: data/labeled/steam_absa_1k_v1/dev_150.jsonl
+  test_path: data/labeled/steam_absa_1k_v1/formatted_6aspects_final/dev_150.jsonl
 
 model:
   model_name: Qwen/Qwen3-4B
